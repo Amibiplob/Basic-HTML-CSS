@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-purple-100 flex justify-center p-6">
+    <form id="form" class="bg-white p-6 rounded-xl w-full max-w-md shadow">
+        <h2 class="text-2xl font-bold text-center mb-4">Student Registration</h2>
+        <input id="name" placeholder="Student Name" class="border p-2 w-full mb-2" />
+        <p id="nameError" class="text-red-500"></p>
+        <input id="sid" placeholder="Student ID" class="border p-2 w-full mb-2" />
+        <p id="studentIDError" class="text-red-500"></p>
+        <input id="email" placeholder="Email Address" class="border p-2 w-full mb-2" />
+        <p id="emailError" class="text-red-500"></p>
+        <input id="phone" placeholder="Phone Number" class="border p-2 w-full mb-2" />
+        <p id="phoneError" class="text-red-500"></p>
+        <input type="password" id="pass" placeholder="Password" class="border p-2 w-full mb-2" />
+        <p id="passwordError" class="text-red-500"></p>
+        <input type="password" id="confirm" placeholder="Confirm Password" class="border p-2 w-full mb-2" />
+        <p id="confirmPasswordError" class="text-red-500"></p>
+        <button class="bg-blue-500 text-white p-2 w-full rounded"> Register </button>
+        <p id="result" class="text-green-600 text-center mt-3"></p>
+    </form>
+    <script>
+        const form = document.getElementById("form");
+        // Validation Functions
+        function validateNumber(v) { return v.trim() !== "" && !isNaN(v); }
+        function validateText(v) { return /^[A-Za-z ]+$/.test(v.trim()); }
+        function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+        function validatePassword(v) {
+            return (
+                v.length >= 8 && /[A-Z]/.test(v) && /[a-z]/.test(v) && /[@#$%]/.test(v));
+        }
+        // Form Validation
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            let valid = true;
+            document.querySelectorAll("form p").forEach((p) => (p.innerText = ""));
+            function error(id, msg) {
+                document.getElementById(id).innerText = msg;
+                valid = false;
+            }
+            if (!validateText(name.value)) error("nameError", "Enter a valid name.");
+            if (!/^[A-Za-z0-9-]+$/.test(sid.value.trim())) error("studentIDError", "Invalid student ID.");
+            if (!validateEmail(email.value)) error("emailError", "Invalid email.");
+            if (
+                !validateNumber(phone.value) ||
+                !/^\d{11}$/.test(phone.value.trim())
+            ) error("phoneError", "Enter an 11 digit phone number.");
+            if (!validatePassword(pass.value))
+                error("passwordError", "Password needs 8 characters, uppercase, lowercase and special character.",);
+            if (confirm.value !== pass.value || confirm.value === "") error("confirmPasswordError", "Passwords do not match.");
+            if (valid) { document.getElementById("result").innerText = "Registration Successful!"; form.reset(); }
+        });
+    </script>
+</body>
+</html>
